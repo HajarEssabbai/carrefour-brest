@@ -1,7 +1,8 @@
 {% extends "base_admin.html" %} 
 {% block content %}
 
-<div class="page-container {{saison}}">
+<div class="page-container {{saison}} {% if noel %}noel{% endif %}">
+    {% if noel %}{% include "_noel.html" %}{% endif %}
     {% if saison == "printemps" %}
 
     <div class="petals">
@@ -23,6 +24,7 @@
     <div class="search-page"> 
 
         <!--  BOX RECHERCHE (SEULEMENT LE FORMULAIRE) -->
+          
         <div class="search-box"> 
             <div class="welcome-banner">
                 <div class="welcome-track">
@@ -78,6 +80,9 @@
 
         </div>
 
+
+
+        
         <!--  RESULTATS (EN DEHORS DE LA BOX) -->
 
         {% if services %}
@@ -256,6 +261,16 @@ inputClient.addEventListener("input", function () {
     });
 
     boxClient.style.display = "block";
+});
+</script>
+
+<script>
+// Après une recherche : on descend automatiquement sur le résultat
+document.addEventListener("DOMContentLoaded", function () {
+    const resultat = document.querySelector(".results-box, .not-found");
+    if (resultat) {
+        resultat.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 });
 </script>
 

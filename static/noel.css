@@ -1,0 +1,42 @@
+/* static/noel.css : tout est préfixé .noel / noel- pour ne pas toucher au reste du site */
+.page-container.noel{position:relative;z-index:0;min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(ellipse 120% 60% at 50% 0%,#2a74dc 0%,#0a4fb8 40%,#00378c 75%,#00226a 100%)!important}
+.noel .search-page{padding-top:140px!important} /* place pour les guirlandes */
+.noel .search-box{box-shadow:0 0 0 1px #ffffffaa,0 0 40px #ffd98a33,0 18px 44px #00123a99}
+#noel-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#noel-sp{position:fixed;inset:0;pointer-events:none;z-index:-1}
+#noel-g{position:absolute;left:0;top:0;width:100%;height:140px;pointer-events:none;z-index:4;overflow:visible}
+.noel-sp{position:absolute;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:noelTwk 3.5s ease-in-out infinite}
+@keyframes noelTwk{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.noel-bk{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffd98a55,#ffd98a00 70%);animation:noelFl 14s ease-in-out infinite alternate}
+@keyframes noelFl{to{transform:translate(30px,-40px)}}
+.noel-glow{animation:noelTw 2.8s ease-in-out infinite}
+@keyframes noelTw{0%,100%{opacity:.5}50%{opacity:1}}
+.noel-sitter{transform-box:fill-box;transform-origin:50% 100%;animation:noelRock 3.2s ease-in-out infinite alternate}
+@keyframes noelRock{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.noel-leg{transform-box:fill-box;transform-origin:50% 0;animation:noelSwing 1.8s ease-in-out infinite alternate}
+.noel-leg.r{animation-delay:-.9s}
+@keyframes noelSwing{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
+.noel-pm{transform-box:fill-box;transform-origin:center;animation:noelBb 1.8s ease-in-out infinite alternate}
+@keyframes noelBb{to{transform:translate(1px,1.5px)}}
+.noel-hang{transform-box:fill-box;transform-origin:50% 0;animation:noelSw2 4s ease-in-out infinite alternate}
+@keyframes noelSw2{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+/* pastille dorée posée au-dessus de la carte (hors de la carte) */
+.noel-pill{position:relative;z-index:3;display:table;margin:0 auto -16px;padding:6px 16px;border-radius:20px;font:900 12px 'Nunito',Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#5a3a00;background:linear-gradient(180deg,#ffe9a8,#e8b94a);box-shadow:0 3px 10px #0005,inset 0 1px 0 #fff9;white-space:nowrap}
+/* idées de fêtes sous la carte, sur le fond bleu */
+.noel-sug{width:min(100%,520px);margin:18px auto 0;box-sizing:border-box;padding:0 8px;text-align:left}
+.noel-sug p{margin:0 0 8px 6px;color:#dbe8ff;font:700 13px 'Nunito',Arial,sans-serif}
+.noel-sug p b{color:#ffd98a}
+.noel-chips{display:flex;gap:8px;overflow-x:auto;padding:3px 6px 8px;margin:0;scrollbar-width:none}
+.noel-chips::-webkit-scrollbar{display:none}
+.noel .noel-chip{all:unset;box-sizing:border-box;flex:0 0 auto;cursor:pointer;white-space:nowrap;padding:9px 14px;border:1.5px solid #ffffff55;border-radius:20px;background:#ffffff22;color:#fff;font:700 14px 'Nunito',Arial,sans-serif;backdrop-filter:blur(4px)}
+.noel .noel-chip:active{transform:scale(.95);background:#fff6dc;color:#5a3a00;border-color:#e8b94a}
+/* reflet sur le bouton Rechercher */
+.noel .search-form button[type=submit]{position:relative;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 4px #e8b94a}
+.noel .search-form button[type=submit]::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff7,transparent);animation:noelGlint 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes noelGlint{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.noel *{animation:none!important}.noel-sp{transform:scale(.7)}}
+
+/* ===== centrage : la carte, la pastille et les résultats restent alignés au centre ===== */
+.noel .search-page{display:flex!important;flex-direction:column!important;align-items:center!important}
+.noel .search-page>.results-box{width:min(100%,780px)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;align-self:center!important;left:auto!important;right:auto!important;transform:none!important}

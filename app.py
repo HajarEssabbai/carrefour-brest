@@ -788,7 +788,8 @@ def recherche():
 
     from datetime import datetime
 
-    mois = datetime.now().month
+    now = datetime.now()
+    mois = now.month
 
     if mois in [12, 1, 2]:
         saison = "hiver"
@@ -799,13 +800,19 @@ def recherche():
     else:
         saison = "automne"
 
-    
+    # Noël : du 1er décembre au 6 janvier
+    noel = (mois == 12) or (mois == 1 and now.day <= 6)
+    # pour tester hors saison : http://.../recherche?noel=1
+    noel = noel or request.args.get("noel") == "1"
+
+
     return render_template(
         template,
         rayons=rayons,
         services=services,
         nb_rayons=len(rayons),
         saison=saison,
+        noel=noel,
         recherche_secours=recherche_secours,
         recherche_effectuee=recherche_effectuee,
     )
